@@ -5,7 +5,9 @@ import numpy as np
 import gspread
 from fpdf import FPDF
 from urllib.parse import quote
-from datetime import datetime
+import re
+from datetime import datetime, timedelta, timezone
+from escalas_presentacion import crear_semaforo, tramos_con_color, tramo_de_nota, convertir_nota
 
 
 # ============================== CONFIGURACIÓN ==============================
@@ -26,20 +28,47 @@ ESTUDIANTES_COLLEGE = dict(st.secrets["estudiantes_college"])
 llaves_acceso.update({codigo: "Diagnostico_College" for codigo in ESTUDIANTES_COLLEGE})
 
 # (título del botón, enlace PRELLENADO del Form con NOMBRE_AQUI en el campo del nombre)  
+#("🧠 Percepcion 1 ·", "https://docs.google.com/forms/d/e/1FAIpQLSf3-PzmfdPdyp4ZT0wGUoy2VEjM7uszJmyDnTsItj2gczO7eA/viewform?usp=pp_url&entry.2022576095=NOMBRE_AQUI"),   # ⚠️ enlace del Form
 DIAGNOSTICOS_MATH_COLLEGE = [
-    #("📐 Diagnóstico 1 · Functions & Graphs", "https://docs.google.com/forms/d/e/1FAIpQLSdHkqBz2gI8IbcdqKL2h9eDHOmbgotVtCjsT8Hv3scRwvpRhw/viewform?usp=pp_url&entry.359099417=ALEXANDER+MANCHESTER"),   # ⚠️ enlace del Form
-    #("📐 Diagnóstico 2 · Non Linear Functions & Graphs", "https://docs.google.com/forms/d/e/1FAIpQLSdGVx0FiCD40TIsOHnqj9Tj10RdzH6E8rGP5hDvSab_PpNWBA/viewform?usp=pp_url&entry.956039767=ALEXANDER+MANCHESTER"),   # ⚠️ enlace del Form
-    #("📐 Diagnóstico 3 · Function Foundations & Logarithms", "https://docs.google.com/forms/d/e/1FAIpQLScWHtRpZtXAwPz4FyOJe4aUJGaKIIrTFrP0CJlUR7ElhMFDUg/viewform?usp=pp_url&entry.702670253=ALEXANDER+MANCHESTER"),   # ⚠️ enlace del Form
-    #("🧠 Auto-Diagnóstico 1 ·", "https://docs.google.com/forms/d/e/1FAIpQLSf3-PzmfdPdyp4ZT0wGUoy2VEjM7uszJmyDnTsItj2gczO7eA/viewform?usp=pp_url&entry.2022576095=ALEXANDER+MANCHESTER"),   # ⚠️ enlace del Form
-    #("🔍 Seguimiento 1 ·", "https://docs.google.com/forms/d/e/1FAIpQLSeiIJe45L7GoaIKkV5YVwy-H4_rdkeLHTz4Hpju5YMdl5qArA/viewform?usp=pp_url&entry.960804988=ALEXANDER+MANCHESTER"),   # ⚠️ enlace del Form
-    #("🔍 Seguimiento 2 ·", "https://docs.google.com/forms/d/e/1FAIpQLSe0Q4Ayc9DuTJEigp5uBJLyiKbmRPiORPt4c4p1jeOXlN_5-g/viewform?usp=pp_url&entry.56569486=ALEXANDER+MANCHESTER"),   # ⚠️ enlace del Form
-    #("🔍 Seguimiento 3 ·", "https://docs.google.com/forms/d/e/1FAIpQLScve5HtBUISoNrnatiyLXUhZKodXjyOp7uUtj2w27tnGJ9MIw/viewform?usp=pp_url&entry.439542111=ALEXANDER+MANCHESTER"),   # ⚠️ enlace del Form
-    #("🔍 Seguimiento 4 ·", "https://docs.google.com/forms/d/e/1FAIpQLSd8lXtdv61kGj_B8XNyLLigcyEe1YBCZ3dwAYgWvZUSmus0KQ/viewform?usp=pp_url&entry.396225349=ALEXANDER+MANCHESTER"),   # ⚠️ enlace del Form
-    #("🔍 Seguimiento 5 ·", "https://docs.google.com/forms/d/e/1FAIpQLSdJIrLrYy045qTWXkvX8XOQ-TKAaOCu71HdY04qKgvWXNJwsg/viewform?usp=pp_url&entry.439542111=ALEXANDER+MANCHESTER"), 
-    #("🔍 Seguimiento 6 ·", "https://docs.google.com/forms/d/e/1FAIpQLScy0xs5yQo385rKK16H69YYJm_d-LXRFlv_7ZnXR9jYf67_tw/viewform?usp=pp_url&entry.1411199273=ALEXANDER+MANCHESTER"), 
-    #("🔍 Seguimiento 7 ·", "https://docs.google.com/forms/d/e/1FAIpQLScsPoOMxItHmmt_eO7bRfM-fzrdlIikznSIHNsOzKgp0XPaEA/viewform?usp=pp_url&entry.1358430619=ALEXANDER+MANCHESTER"), 
-    #("🔍 Seguimiento 8 ·", "https://docs.google.com/forms/d/e/1FAIpQLSdk2n3q1wHdeVvroXLn_5GrlS1kuQebt12V2HNGe0LNqm18WA/viewform?usp=pp_url&entry.248558677=ALEXANDER+MANCHESTER"), 
+    
+    ("📐 Diagnóstico 1 · Functions & Graphs", "https://docs.google.com/forms/d/e/1FAIpQLSdHkqBz2gI8IbcdqKL2h9eDHOmbgotVtCjsT8Hv3scRwvpRhw/viewform?usp=pp_url&entry.359099417=NOMBRE_AQUI"),   # ⚠️ enlace del Form
+    ("📐 Diagnóstico 2 · Non Linear Functions & Graphs", "https://docs.google.com/forms/d/e/1FAIpQLSdGVx0FiCD40TIsOHnqj9Tj10RdzH6E8rGP5hDvSab_PpNWBA/viewform?usp=pp_url&entry.956039767="),   # ⚠️ enlace del Form
+    ("📐 Diagnóstico 3 · Function Foundations & Logarithms", "https://docs.google.com/forms/d/e/1FAIpQLScWHtRpZtXAwPz4FyOJe4aUJGaKIIrTFrP0CJlUR7ElhMFDUg/viewform?usp=pp_url&entry.702670253=NOMBRE_AQUI"),   # ⚠️ enlace del Form
+    ("🔍 Seguimiento 1 ·", "https://docs.google.com/forms/d/e/1FAIpQLSeiIJe45L7GoaIKkV5YVwy-H4_rdkeLHTz4Hpju5YMdl5qArA/viewform?usp=pp_url&entry.960804988=NOMBRE_AQUI"),   # ⚠️ enlace del Form
+    ("🔍 Seguimiento 2 ·", "https://docs.google.com/forms/d/e/1FAIpQLSe0Q4Ayc9DuTJEigp5uBJLyiKbmRPiORPt4c4p1jeOXlN_5-g/viewform?usp=pp_url&entry.56569486=NOMBRE_AQUI"),   # ⚠️ enlace del Form
+    ("🔍 Seguimiento 3 ·", "https://docs.google.com/forms/d/e/1FAIpQLScve5HtBUISoNrnatiyLXUhZKodXjyOp7uUtj2w27tnGJ9MIw/viewform?usp=pp_url&entry.439542111=NOMBRE_AQUI"),   # ⚠️ enlace del Form
+    ("🔍 Seguimiento 4 ·", "https://docs.google.com/forms/d/e/1FAIpQLSd8lXtdv61kGj_B8XNyLLigcyEe1YBCZ3dwAYgWvZUSmus0KQ/viewform?usp=pp_url&entry.396225349=NOMBRE_AQUI"),   # ⚠️ enlace del Form
+    ("🔍 Seguimiento 5 ·", "https://docs.google.com/forms/d/e/1FAIpQLSdJIrLrYy045qTWXkvX8XOQ-TKAaOCu71HdY04qKgvWXNJwsg/viewform?usp=pp_url&entry.439542111=NOMBRE_AQUI"), 
+    ("🔍 Seguimiento 6 ·", "https://docs.google.com/forms/d/e/1FAIpQLScy0xs5yQo385rKK16H69YYJm_d-LXRFlv_7ZnXR9jYf67_tw/viewform?usp=pp_url&entry.1411199273=NOMBRE_AQUI"), 
+    ("🔍 Seguimiento 7 ·", "https://docs.google.com/forms/d/e/1FAIpQLScsPoOMxItHmmt_eO7bRfM-fzrdlIikznSIHNsOzKgp0XPaEA/viewform?usp=pp_url&entry.1358430619=NOMBRE_AQUI"), 
+    ("🔍 Seguimiento 8 ·", "https://docs.google.com/forms/d/e/1FAIpQLSdk2n3q1wHdeVvroXLn_5GrlS1kuQebt12V2HNGe0LNqm18WA/viewform?usp=pp_url&entry.248558677=NOMBRE_AQUI"), 
 ]
+
+# Botón de Perception (sale de la lista ordenada: tiene su propia regla). Mismo formato: (título, enlace).
+PERCEPCION_MATH_COLLEGE = ("🧠 Percepcion 1·", "https://docs.google.com/forms/d/e/1FAIpQLSf3-PzmfdPdyp4ZT0wGUoy2VEjM7uszJmyDnTsItj2gczO7eA/viewform?usp=pp_url&entry.2022576095=NOMBRE_AQUI")
+
+# Horas de espera entre un sensor y el siguiente (desde la Fecha_Respuesta del sensor anterior).
+HORAS_ESPERA = 24
+
+# Colombia no tiene horario de verano: UTC-5 fijo (hora de Bogotá aunque Streamlit Cloud tenga otra).
+ZONA_BOGOTA = timezone(timedelta(hours=-5))
+
+# Perfil de escalas_presentacion.py que usa este reporte.
+PERFIL_COLLEGE = "college"
+
+# Perception aparece cada vez que el estudiante completa este % de los minutos totales.
+PORCENTAJE_PERCEPCION = 30
+# Texto que identifica las pestañas de Perception en el archivo Resultados_Competencias_College.
+PALABRA_PERCEPCION = "_PERCEPCION_"
+
+# Minutos de cada tipo de sensor. La raíz se busca en el título del botón (en minúsculas).
+MINUTOS_POR_TIPO = {"diagn": 30, "segui": 10, "follow": 10, "evalu": 60}
+
+# Orden de los tipos de sensor dentro de la secuencia.
+ORDEN_TIPOS = {"DIAGNOSTICO": 0, "SEGUIMIENTO": 1, "EVALUACION": 2}
+
+# Columnas de una pestaña que NO son competencias.
+COLUMNAS_META = ["Estudiante", "Fecha_Respuesta", "Ubicacion", "Test", "Promedio"]
 
 st.set_page_config(page_title="Sistema de Mentoría - Alexander Barraza", layout="wide")
 
@@ -163,17 +192,152 @@ def leer_libro_college(id_libro):
     df_gl = pd.DataFrame(libro.worksheet("Glosario_Competencias").get_all_records())
     return diagnosticos, df_gl
 
-def panel_diagnosticos(estudiante=None):
-    st.subheader("📝 Diagnósticos / Diagnostics")
-    cols = st.columns(len(DIAGNOSTICOS_MATH_COLLEGE))
-    for col, (titulo, url) in zip(cols, DIAGNOSTICOS_MATH_COLLEGE):
-        if estudiante:
-            url = url.replace("NOMBRE_AQUI", quote(estudiante))
-        col.link_button(titulo, url, use_container_width=True)
+def pestañas_en_orden(diagnosticos):
+    """Responsabilidad: devolver los nombres de pestaña de la secuencia (diagnóstico, seguimiento,
+    evaluación), ordenados por tipo y por el número que lleva su nombre. Ignora las demás (ej. Perception)."""
+    encontradas = []
+    for nombre in diagnosticos:
+        coincide = re.search(r"_(DIAGNOSTICO|SEGUIMIENTO|EVALUACION)_(\d+)_", nombre)
+        if coincide:
+            encontradas.append((ORDEN_TIPOS[coincide.group(1)], int(coincide.group(2)), nombre))
+    return [nombre for _, _, nombre in sorted(encontradas)]
 
+
+def primera_fila(tabla, estudiante):
+    """Responsabilidad: devolver la PRIMERA respuesta (fila) del estudiante en una pestaña, con su fecha
+    en _fecha, o None si no ha respondido. Solo cuenta el primer intento."""
+    if "Estudiante" not in tabla.columns:
+        return None
+    filas = tabla[tabla["Estudiante"] == estudiante].copy()
+    if filas.empty:
+        return None
+    # Fecha_Respuesta viene como texto día/mes/año (ej. 16/11/2026 11:16:59)
+    filas["_fecha"] = pd.to_datetime(filas["Fecha_Respuesta"], dayfirst=True, errors="coerce")
+    return filas.sort_values("_fecha").iloc[0]
+
+
+def pestañas_del_estudiante(diagnosticos, estudiante):
+    """Responsabilidad: nombres de pestaña de la secuencia donde el estudiante ya tiene respuestas, en orden."""
+    return [n for n in pestañas_en_orden(diagnosticos) if primera_fila(diagnosticos[n], estudiante) is not None]
+
+
+def minutos_de_sensor(titulo):
+    """Responsabilidad: devolver los minutos de un sensor según el tipo que dice su título de botón."""
+    titulo_min = titulo.lower()
+    for raiz, minutos in MINUTOS_POR_TIPO.items():
+        if raiz in titulo_min:
+            return minutos
+    raise ValueError(f"No reconozco el tipo de sensor en el título '{titulo}' (MINUTOS_POR_TIPO)")
+
+
+def percepcion_pendiente(diagnosticos, estudiante, k):
+    """Responsabilidad: decir si al estudiante le toca responder Perception ahora.
+    k = cuántos sensores de la secuencia lleva respondidos. Le tocan tantas veces como veces
+    haya completado PORCENTAJE_PERCEPCION % de los minutos totales; se compara con las veces que la respondió."""
+    minutos = [minutos_de_sensor(titulo) for titulo, _ in DIAGNOSTICOS_MATH_COLLEGE]
+    if not minutos:
+        return False
+    le_tocan = sum(minutos[:k]) * 100 // (sum(minutos) * PORCENTAJE_PERCEPCION)
+    respondidas = sum(int((tabla["Estudiante"] == estudiante).sum())
+                      for nombre, tabla in diagnosticos.items()
+                      if PALABRA_PERCEPCION in nombre and "Estudiante" in tabla.columns)
+    return respondidas < le_tocan
+
+
+def grafico_competencias(diagnosticos, estudiante):
+    """Responsabilidad: barras verticales, una por competencia, con el promedio de esa competencia en las
+    primeras respuestas del estudiante en los seguimientos. Altura y letra: equivalencia de EE. UU.
+    (convertir_nota); color: el del tramo (tramo_de_nota)."""
+    valores = {}   # competencia -> notas (una por seguimiento donde aparece)
+    for nombre in pestañas_en_orden(diagnosticos):
+        if "_SEGUIMIENTO_" not in nombre:
+            continue
+        fila = primera_fila(diagnosticos[nombre], estudiante)
+        if fila is None:
+            continue
+        for competencia in diagnosticos[nombre].columns:
+            if competencia in COLUMNAS_META:
+                continue
+            nota = pd.to_numeric(fila[competencia], errors="coerce")
+            if pd.notna(nota):
+                valores.setdefault(competencia, []).append(float(nota))
+    if not valores:
+        return
+
+    competencias = list(valores)
+    promedios = [float(np.mean(valores[c])) for c in competencias]
+    equivalencias = [convertir_nota(p, PERFIL_COLLEGE) for p in promedios]
+    porcentajes = [int(e["eeuu"]["porcentaje"].rstrip("%")) for e in equivalencias]
+    letras = [e["eeuu"]["calificacion"] for e in equivalencias]
+    colores = [tramo_de_nota(p, PERFIL_COLLEGE)["color"] for p in promedios]
+
+    fig, ax = plt.subplots(figsize=(8, 4.5))
+    fig.patch.set_alpha(0)
+    ax.set_facecolor("none")
+    ax.bar(competencias, porcentajes, color=colores)
+    for i, (letra, pct) in enumerate(zip(letras, porcentajes)):
+        ax.text(i, pct + 2, f"{letra}\n{pct}%", ha="center", color="#e6f1ff", fontweight="bold", fontsize=9)
+    ax.set_ylim(0, 115)
+    ax.set_ylabel("Equivalencia EE. UU. (%)", color="#e6f1ff")
+    ax.tick_params(colors="#e6f1ff")
+    plt.setp(ax.get_xticklabels(), rotation=25, ha="right", fontsize=8)
+    for borde in ax.spines.values():
+        borde.set_color("#e6f1ff")
+    st.pyplot(fig, transparent=True)
+
+
+def panel_sensores(diagnosticos, estudiante):
+    """Responsabilidad: mostrar al estudiante SOLO el siguiente sensor que le toca (orden fijo de
+    DIAGNOSTICOS_MATH_COLLEGE; el primero siempre está habilitado; cada siguiente, HORAS_ESPERA después
+    de la Fecha_Respuesta del anterior), el botón de Perception cuando le toca, y el gráfico de
+    barras cuando ya respondió todos los sensores de la lista."""
+    st.subheader("📝 Diagnósticos / Diagnostics")
+    if not DIAGNOSTICOS_MATH_COLLEGE:
+        st.info("Por ahora no tienes sensores para responder.")
+        return
+
+    # k = cuántos sensores seguidos (desde el primero) ya respondió el estudiante
+    primeras = []
+    for nombre in pestañas_en_orden(diagnosticos):
+        fila = primera_fila(diagnosticos[nombre], estudiante)
+        if fila is None:
+            break
+        primeras.append(fila)
+    k = len(primeras)
+    terminado = k >= len(DIAGNOSTICOS_MATH_COLLEGE)
+
+    botones = []
+    if terminado:
+        st.success("¡Completaste todos los sensores por ahora!")
+    else:
+        espera_hasta = None
+        if k > 0:
+            fecha_anterior = primeras[k - 1]["_fecha"]
+            if pd.notna(fecha_anterior):
+                espera_hasta = fecha_anterior + timedelta(hours=HORAS_ESPERA)
+        ahora = datetime.now(ZONA_BOGOTA).replace(tzinfo=None)
+
+        if k > 0 and espera_hasta is None:
+            st.warning("No se pudo leer la fecha de tu sensor anterior. Avisa a tu mentor.")
+        elif espera_hasta is not None and ahora < espera_hasta:
+            st.info(f"Tu siguiente sensor se habilitará el {espera_hasta:%d/%m/%Y a las %H:%M} (hora de Bogotá).")
+        else:
+            botones.append(DIAGNOSTICOS_MATH_COLLEGE[k])
+
+    if percepcion_pendiente(diagnosticos, estudiante, k):
+        botones.append(PERCEPCION_MATH_COLLEGE)
+
+    if botones:
+        columnas = st.columns(len(botones))
+        for columna, (titulo, url) in zip(columnas, botones):
+            columna.link_button(titulo, url.replace("NOMBRE_AQUI", quote(estudiante)), use_container_width=True)
+
+    if terminado:
+        st.subheader("📊 Tu rendimiento en los seguimientos")
+        grafico_competencias(diagnosticos, estudiante)
 
 def mostrar_college(df, df_glosario, solo=None):
-    meta = ["Estudiante", "Fecha_Respuesta", "Ubicacion" , "Test", "Promedio"]
+    meta = COLUMNAS_META
     categorias = [c for c in df.columns if c not in meta]
     fila_me = df[df["Estudiante"] == "ME"]
     values_me = [float(fila_me.iloc[0][c]) for c in categorias] if not fila_me.empty else [4.0] * len(categorias)
@@ -185,7 +349,7 @@ def mostrar_college(df, df_glosario, solo=None):
     st.markdown('<style>.stApp{background-color:#0a192f !important; color:#e6f1ff !important;} h1,h2,h3{color:#64ffda !important; font-family:Helvetica, Arial, sans-serif;} label, .stMarkdown p{color:#e6f1ff !important;} div[role="alert"]{font-family:Helvetica, Arial, sans-serif; color:#e6f1ff !important; background-color:#172a45 !important; border:2px solid #64ffda !important;}</style>', unsafe_allow_html=True)
 
     st.title("📈 Reporte: Matemáticas College")
-    panel_diagnosticos(solo)
+    
 
     if df_est.empty:
         st.warning("Aún no hay registros para mostrar. Cuando se complete el diagnóstico, el reporte aparecerá aquí.")
@@ -207,11 +371,12 @@ def mostrar_college(df, df_glosario, solo=None):
     with col1:
         fig, ax = plt.subplots(figsize=(6, 6), subplot_kw=dict(polar=True))
         fig.patch.set_alpha(0)
-        ax.bar(0, height=2.99, width=2 * np.pi, color='#fb7185', alpha=0.85, zorder=0, bottom=0)
-        ax.bar(3, height=0.49, width=2 * np.pi, color='#fde068', alpha=0.85, zorder=0, bottom=3)
-        ax.bar(3.5, height=0.49, width=2 * np.pi, color='#b6e380', alpha=0.85, zorder=0, bottom=3.5)
-        ax.bar(4, height=0.59, width=2 * np.pi, color='#6ee798', alpha=0.85, zorder=0, bottom=4)
-        ax.bar(4.6, height=0.4, width=2 * np.pi, color='#5ce1e6', alpha=0.95, zorder=0, bottom=4.6)
+        # Franjas de fondo: salen de los tramos de escalas_presentacion (sin cortes escritos a mano)
+        techo = 5.0
+        for tramo in tramos_con_color(PERFIL_COLLEGE):
+            ax.bar(0, height=techo - tramo["min"], width=2 * np.pi, color=tramo["color"],
+                   alpha=0.85, zorder=0, bottom=tramo["min"])
+            techo = tramo["min"]
         ax.plot(angulos, me_c, color='#e6a029', linewidth=5, label='Meta Esperada (ME)', linestyle='dashdot')
         ax.plot(angulos, valores_c, color="#0047AB", linewidth=5, label=f'Progreso Actual: {estudiante}')
         ax.fill(angulos, valores_c, color='#0047AB', alpha=0.5, zorder=2)
@@ -246,11 +411,8 @@ def mostrar_college(df, df_glosario, solo=None):
         st.write(f"### Detalle de Competencias: {estudiante}")
         df_tabla = pd.DataFrame({"Categoria": categorias, estudiante: [int(v) for v in valores]})
 
-
-        def semaforo(val):
-            color = "#5ce1e6" if val >= 4.6 else "#6ee798" if val >= 4.0 else	"#b6e380" if val <=3.5 else "#fde068" if val >=3.0 else "#fb7185"
-            return f'font-family: Helvetica; color: #ffffff; background-color: {color};'
-
+        semaforo = crear_semaforo(PERFIL_COLLEGE)
+        
         def cat_estilo(val):
             return 'background-color: #172a45; color: #e6f1ff; font-family: Helvetica;'
 
@@ -288,7 +450,7 @@ def mostrar_reporte_clasico(df, df_glosario, pestaña_autorizada):
     angulos = np.linspace(0, 2 * np.pi, len(categorias), endpoint=False).tolist()
     angulos += angulos[:1]
 
-    col1, col2 = st.columns([2, 0.7])
+    col1, col2  = st.columns([2,0.7])
 
     with col1:
         with st.spinner('Calculando métricas de rendimiento...'):
@@ -503,10 +665,12 @@ if password in llaves_acceso:
             st.stop()
         try:
             diagnosticos, df_gl = leer_libro_college(SHEET_COLLEGE)
-            if not diagnosticos:
-                st.warning("Aún no hay diagnósticos publicados.")
+            panel_sensores(diagnosticos, nombre_estudiante)
+            propias = pestañas_del_estudiante(diagnosticos, nombre_estudiante)
+            if not propias:
+                st.warning("Aún no hay resultados publicados para ti.")
             else:
-                elegido = st.selectbox("Diagnóstico:", sorted(diagnosticos))
+                elegido = st.selectbox("Diagnóstico:", propias)
                 mostrar_college(diagnosticos[elegido], df_gl, nombre_estudiante)
         except Exception as e:
             st.error(f"No se pudo leer el archivo de College: {e}")
