@@ -38,7 +38,7 @@ DIAGNOSTICOS_MATH_COLLEGE = [
     #("🔍 Seguimiento 5 ·", "https://docs.google.com/forms/d/e/1FAIpQLSdJIrLrYy045qTWXkvX8XOQ-TKAaOCu71HdY04qKgvWXNJwsg/viewform?usp=pp_url&entry.439542111=ALEXANDER+MANCHESTER"), 
     #("🔍 Seguimiento 6 ·", "https://docs.google.com/forms/d/e/1FAIpQLScy0xs5yQo385rKK16H69YYJm_d-LXRFlv_7ZnXR9jYf67_tw/viewform?usp=pp_url&entry.1411199273=ALEXANDER+MANCHESTER"), 
     #("🔍 Seguimiento 7 ·", "https://docs.google.com/forms/d/e/1FAIpQLScsPoOMxItHmmt_eO7bRfM-fzrdlIikznSIHNsOzKgp0XPaEA/viewform?usp=pp_url&entry.1358430619=ALEXANDER+MANCHESTER"), 
-    ("🔍 Seguimiento 8 ·", "https://docs.google.com/forms/d/e/1FAIpQLSdk2n3q1wHdeVvroXLn_5GrlS1kuQebt12V2HNGe0LNqm18WA/viewform?usp=pp_url&entry.248558677=ALEXANDER+MANCHESTER"), 
+    #("🔍 Seguimiento 8 ·", "https://docs.google.com/forms/d/e/1FAIpQLSdk2n3q1wHdeVvroXLn_5GrlS1kuQebt12V2HNGe0LNqm18WA/viewform?usp=pp_url&entry.248558677=ALEXANDER+MANCHESTER"), 
 ]
 
 st.set_page_config(page_title="Sistema de Mentoría - Alexander Barraza", layout="wide")
@@ -149,6 +149,9 @@ def generar_reporte_maestro(nombre_estudiante, tipo_cliente, df_notas, df_glosar
 
 
 # ============================== COLLEGE ==============================
+
+
+
 @st.cache_data(ttl=60)
 def leer_libro_college(id_libro):
     """Lee el libro privado de College con la cuenta de servicio guardada en st.secrets.
@@ -170,7 +173,7 @@ def panel_diagnosticos(estudiante=None):
 
 
 def mostrar_college(df, df_glosario, solo=None):
-    meta = ["Estudiante", "Fecha_Respuesta", "Test", "Promedio"]
+    meta = ["Estudiante", "Fecha_Respuesta", "Ubicacion" , "Test", "Promedio"]
     categorias = [c for c in df.columns if c not in meta]
     fila_me = df[df["Estudiante"] == "ME"]
     values_me = [float(fila_me.iloc[0][c]) for c in categorias] if not fila_me.empty else [4.0] * len(categorias)
@@ -200,13 +203,15 @@ def mostrar_college(df, df_glosario, solo=None):
     angulos += angulos[:1]
 
     col1, col2 = st.columns([2, 0.7])
+
     with col1:
         fig, ax = plt.subplots(figsize=(6, 6), subplot_kw=dict(polar=True))
         fig.patch.set_alpha(0)
-        ax.bar(0, 5, width=2 * np.pi, color='#fdf5e6', alpha=1.0, zorder=0)
-        ax.bar(0, 2, width=2 * np.pi, color='red', alpha=0.2, zorder=0)
-        ax.bar(0, 4, width=2 * np.pi, color='yellow', alpha=0.2, zorder=0, bottom=2)
-        ax.bar(0, 5, width=2 * np.pi, color='green', alpha=0.2, zorder=0, bottom=4)
+        ax.bar(0, height=2.99, width=2 * np.pi, color='#fb7185', alpha=0.85, zorder=0, bottom=0)
+        ax.bar(3, height=0.49, width=2 * np.pi, color='#fde068', alpha=0.85, zorder=0, bottom=3)
+        ax.bar(3.5, height=0.49, width=2 * np.pi, color='#b6e380', alpha=0.85, zorder=0, bottom=3.5)
+        ax.bar(4, height=0.59, width=2 * np.pi, color='#6ee798', alpha=0.85, zorder=0, bottom=4)
+        ax.bar(4.6, height=0.4, width=2 * np.pi, color='#5ce1e6', alpha=0.95, zorder=0, bottom=4.6)
         ax.plot(angulos, me_c, color='#e6a029', linewidth=5, label='Meta Esperada (ME)', linestyle='dashdot')
         ax.plot(angulos, valores_c, color="#0047AB", linewidth=5, label=f'Progreso Actual: {estudiante}')
         ax.fill(angulos, valores_c, color='#0047AB', alpha=0.5, zorder=2)
@@ -226,8 +231,8 @@ def mostrar_college(df, df_glosario, solo=None):
         base = "https://raw.githubusercontent.com/alexibmapelusa/Skills-trillizas/main/images/Jurasico_College_"
         niveles_img = [
             (4.6, "A_Adulto_1_d1c99858-a0fc-4cf9-8054-aa30ad3cae65-removebg-preview", "#7ea8fc", "150%", "Bien hecho 🎓📜"),
-            (4.1, "B_Juvenil_1_07b7da26-06b1-4979-b367-ebf2d06efd9b-removebg-preview", "#29e68e", "110%", "Buen progreso 🖋️📚"),
-            (3.7, "Cup_Cria_1_a11aa55e-889d-4af8-91b3-5f61a6684ef0-removebg-preview", "#4fe629", "95%", "¡Hay que ajustar detalles 🔍📚"),
+            (4.0, "B_Juvenil_1_07b7da26-06b1-4979-b367-ebf2d06efd9b-removebg-preview", "#29e68e", "110%", "Buen progreso 🖋️📚"),
+            (3.5, "Cup_Cria_1_a11aa55e-889d-4af8-91b3-5f61a6684ef0-removebg-preview", "#4fe629", "95%", "¡Hay que ajustar detalles 🔍📚"),
             (3.0, "C_Cria_0_Cascaron_1_6ef1f87a-5b8f-42e6-80fe-98cd3b2d485c-removebg-preview", "#d1c40f", "85%", "...Tenemos que acelerar un poco más... 🔍📚📚"),
             (1.0, "D_Huevo_0_84df8a6f-0663-4fdc-a028-f6db1d3fb364-removebg-preview", "#d12f0f", "75%", "Hay que acelerar mucho... 🔍📚📚"),
             (0.0, "D_Huevo_0_84df8a6f-0663-4fdc-a028-f6db1d3fb364-removebg-preview", "#851802", "70%", "Hay que acelerar muchísimo... 🔍📚📚"),       
@@ -241,8 +246,9 @@ def mostrar_college(df, df_glosario, solo=None):
         st.write(f"### Detalle de Competencias: {estudiante}")
         df_tabla = pd.DataFrame({"Categoria": categorias, estudiante: [int(v) for v in valores]})
 
+
         def semaforo(val):
-            color = "#5ce1e6" if val >= 5.0 else "#6ee798" if val >= 4.5 else "#fde068" if val >=3.0 else "#fb7185"
+            color = "#5ce1e6" if val >= 4.6 else "#6ee798" if val >= 4.0 else	"#b6e380" if val <=3.5 else "#fde068" if val >=3.0 else "#fb7185"
             return f'font-family: Helvetica; color: #ffffff; background-color: {color};'
 
         def cat_estilo(val):
