@@ -15,6 +15,13 @@
 #   - crear_semaforo(perfil): devuelve semaforo(val), que da el estilo CSS
 #     (fuente, color de texto y de fondo) según el tramo de la nota.
 #   - convertir_nota(nota, nivel): equivalencia de una nota en Inglaterra y EE. UU.
+#   - sistema_de_ubicacion: devolver el sistema de notas ("colombia", "inglaterra" o "eeuu") según el texto
+#     de la ubicación del estudiante. Si está vacío o no se reconoce, usa "colombia".
+#   - escala_del_sistema: devolver (tramos, máximo del eje) del perfil en el sistema de notas dado.
+#     Cada tramo trae su color y su "piso" (límite inferior): colombia = min (eje 0 a 5);
+#     inglaterra = primer valor de uk_pct y eeuu = primer valor de usa_pct (eje 0 a 100).
+#   - valor_en_sistema: convertir una nota colombiana (0 a 5) al número de la escala del sistema:
+#    la misma nota en colombia; el porcentaje de convertir_nota en inglaterra y eeuu.
 # ---------------------------------------------------------------------
 
 ESCALAS_EQUIVALENCIA = {
@@ -172,6 +179,46 @@ def convertir_nota(nota_colombia: float, nivel: str = "college") -> dict:
                 }
             }
 
+# Texto de ubicación que identifica cada sistema de notas (en minúsculas). Lo que no se reconozca usa Colombia.
+PALABRAS_INGLATERRA = ("united kingdom", "reino unido", "inglaterra", "england", "great britain",
+                       "gran bretaña", "scotland", "escocia", "wales", "gales")
+PALABRAS_EEUU = ("united states", "estados unidos", "ee. uu", "ee.uu", "eeuu")
+SIGLAS_INGLATERRA = ("uk", "u.k.")
+SIGLAS_EEUU = ("us", "usa", "u.s.", "u.s.a.")
+
+
+def sistema_de_ubicacion(ubicacion):
+    """Responsabilidad: devolver el sistema de notas ("colombia", "inglaterra" o "eeuu") según el texto
+    de la ubicación del estudiante. Si está vacío o no se reconoce, usa "colombia"."""
+    texto = str(ubicacion or "").strip().lower()
+    if texto in SIGLAS_INGLATERRA or any(p in texto for p in PALABRAS_INGLATERRA):
+        return "inglaterra"
+    if texto in SIGLAS_EEUU or any(p in texto for p in PALABRAS_EEUU):
+        return "eeuu"
+    return "colombia"
+
+
+def escala_del_sistema(perfil, sistema):
+    """Responsabilidad: devolver (tramos, máximo del eje) del perfil en el sistema de notas dado.
+    Cada tramo trae su color y su "piso" (límite inferior): colombia = min (eje 0 a 5);
+    inglaterra = primer valor de uk_pct y eeuu = primer valor de usa_pct (eje 0 a 100)."""
+    clave = {"inglaterra": "uk_pct", "eeuu": "usa_pct"}.get(sistema)
+    tramos = tramos_con_color(perfil)
+    for tramo in tramos:
+        tramo["piso"] = tramo["min"] if clave is None else tramo[clave][0]
+    return tramos, (5.0 if clave is None else 100.0)
+
+
+def valor_en_sistema(nota, perfil, sistema):
+    """Responsabilidad: convertir una nota colombiana (0 a 5) al número de la escala del sistema:
+    la misma nota en colombia; el porcentaje de convertir_nota en inglaterra y eeuu."""
+    if sistema not in ("inglaterra", "eeuu"):
+        return float(nota)
+    return float(convertir_nota(nota, perfil)[sistema]["porcentaje"].rstrip("%"))
+
+
+
+
 # Prueba rápida con 3.5:
 #print("COLLEGE:", convertir_nota(3.5, nivel="college"))
 #print("UNIVERSIDAD:", convertir_nota(3.5, nivel="universidad"))
@@ -181,7 +228,13 @@ def convertir_nota(nota_colombia: float, nivel: str = "college") -> dict:
 #print("NOTA:", ESCALAS_EQUIVALENCIA["universidad"][2]["min"])
 
 
+
+
+
 semaforo_college = crear_semaforo("college")
 print(semaforo_college)  # usa intervalo >= 4.3 -> #5ce1e6
 semaforo_uni = crear_semaforo("universidad")
 print(semaforo_uni)      # usa intervalo >= 4.0 -> #6ee798
+tramos = tramos_con_color("college")
+for tramo in tramos:
+    print(tramo["uk_pct"][0])     
