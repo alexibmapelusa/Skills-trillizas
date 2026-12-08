@@ -110,7 +110,24 @@ PALETA_SEMAFORO = [
 # las escalas con más tramos crecen hacia los colores más fríos (arriba) y más cálidos (abajo).
 POSICION_CENTRAL = 5
 
+# Ancho visible del último tramo (reprobado) en el eje del polígono, medido en anchos promedio de los
+# demás tramos. 1.0 = el centro muestra una franja tan ancha como las otras.
+ANCHO_VISIBLE_DEL_ULTIMO = 1.0
 
+
+def inicio_del_eje(tramos, maximo):
+    """Responsabilidad: devolver el valor donde empieza el eje radial del polígono (su centro).
+    El último tramo (desde 0 hasta su techo) es muy ancho y aplasta a los demás; por eso el eje no empieza
+    en 0: empieza ANCHO_VISIBLE_DEL_ULTIMO por debajo del piso del penúltimo tramo, usando el ancho
+    promedio de los tramos aprobatorios. Lo que quede por debajo se dibuja en el centro."""
+    if len(tramos) < 3:
+        return 0.0
+    pisos = [t["piso"] for t in tramos]
+    techos = [maximo] + pisos[:-1]
+    anchos = [techo - piso for techo, piso in zip(techos, pisos)][:-1]
+    return pisos[-2] - ANCHO_VISIBLE_DEL_ULTIMO * sum(anchos) / len(anchos)
+
+    
 def _colores_para_perfil(perfil):
     """Responsabilidad: devolver un color por cada tramo del perfil, centrados en POSICION_CENTRAL,
     del más frío (mejor nota) al más cálido."""
