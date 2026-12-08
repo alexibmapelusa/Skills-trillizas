@@ -7,7 +7,7 @@ from fpdf import FPDF
 from urllib.parse import quote
 import re
 from datetime import datetime, timedelta, timezone
-from escalas_presentacion import crear_semaforo, tramos_con_color, tramo_de_nota, convertir_nota
+from escalas_presentacion import crear_semaforo, tramo_de_nota, convertir_nota, sistema_de_ubicacion, escala_del_sistema, valor_en_sistema, inicio_del_eje
 
 
 # ============================== CONFIGURACIÓN ==============================
@@ -28,7 +28,6 @@ ESTUDIANTES_COLLEGE = dict(st.secrets["estudiantes_college"])
 llaves_acceso.update({codigo: "Diagnostico_College" for codigo in ESTUDIANTES_COLLEGE})
 
 # (título del botón, enlace PRELLENADO del Form con NOMBRE_AQUI en el campo del nombre)  
-#("🧠 Percepcion 1 ·", "https://docs.google.com/forms/d/e/1FAIpQLSf3-PzmfdPdyp4ZT0wGUoy2VEjM7uszJmyDnTsItj2gczO7eA/viewform?usp=pp_url&entry.2022576095=NOMBRE_AQUI"),   # ⚠️ enlace del Form
 DIAGNOSTICOS_MATH_COLLEGE = [
     
     ("📐 Diagnóstico 1 · Functions & Graphs", "https://docs.google.com/forms/d/e/1FAIpQLSdHkqBz2gI8IbcdqKL2h9eDHOmbgotVtCjsT8Hv3scRwvpRhw/viewform?usp=pp_url&entry.359099417=NOMBRE_AQUI"),   # ⚠️ enlace del Form
@@ -38,10 +37,11 @@ DIAGNOSTICOS_MATH_COLLEGE = [
     ("🔍 Seguimiento 2 ·", "https://docs.google.com/forms/d/e/1FAIpQLSe0Q4Ayc9DuTJEigp5uBJLyiKbmRPiORPt4c4p1jeOXlN_5-g/viewform?usp=pp_url&entry.56569486=NOMBRE_AQUI"),   # ⚠️ enlace del Form
     ("🔍 Seguimiento 3 ·", "https://docs.google.com/forms/d/e/1FAIpQLScve5HtBUISoNrnatiyLXUhZKodXjyOp7uUtj2w27tnGJ9MIw/viewform?usp=pp_url&entry.439542111=NOMBRE_AQUI"),   # ⚠️ enlace del Form
     ("🔍 Seguimiento 4 ·", "https://docs.google.com/forms/d/e/1FAIpQLSd8lXtdv61kGj_B8XNyLLigcyEe1YBCZ3dwAYgWvZUSmus0KQ/viewform?usp=pp_url&entry.396225349=NOMBRE_AQUI"),   # ⚠️ enlace del Form
-    ("🔍 Seguimiento 5 ·", "https://docs.google.com/forms/d/e/1FAIpQLSdJIrLrYy045qTWXkvX8XOQ-TKAaOCu71HdY04qKgvWXNJwsg/viewform?usp=pp_url&entry.439542111=NOMBRE_AQUI"), 
-    ("🔍 Seguimiento 6 ·", "https://docs.google.com/forms/d/e/1FAIpQLScy0xs5yQo385rKK16H69YYJm_d-LXRFlv_7ZnXR9jYf67_tw/viewform?usp=pp_url&entry.1411199273=NOMBRE_AQUI"), 
-    ("🔍 Seguimiento 7 ·", "https://docs.google.com/forms/d/e/1FAIpQLScsPoOMxItHmmt_eO7bRfM-fzrdlIikznSIHNsOzKgp0XPaEA/viewform?usp=pp_url&entry.1358430619=NOMBRE_AQUI"), 
-    ("🔍 Seguimiento 8 ·", "https://docs.google.com/forms/d/e/1FAIpQLSdk2n3q1wHdeVvroXLn_5GrlS1kuQebt12V2HNGe0LNqm18WA/viewform?usp=pp_url&entry.248558677=NOMBRE_AQUI"), 
+    ("🔍 Seguimiento 5 ·", "https://docs.google.com/forms/d/e/1FAIpQLSdJIrLrYy045qTWXkvX8XOQ-TKAaOCu71HdY04qKgvWXNJwsg/viewform?usp=pp_url&entry.439542111=NOMBRE_AQUI"),   # ⚠️ enlace del Form
+    ("🔍 Seguimiento 6 ·", "https://docs.google.com/forms/d/e/1FAIpQLScy0xs5yQo385rKK16H69YYJm_d-LXRFlv_7ZnXR9jYf67_tw/viewform?usp=pp_url&entry.1411199273=NOMBRE_AQUI"),  # ⚠️ enlace del Form
+    ("🔍 Seguimiento 7 ·", "https://docs.google.com/forms/d/e/1FAIpQLScsPoOMxItHmmt_eO7bRfM-fzrdlIikznSIHNsOzKgp0XPaEA/viewform?usp=pp_url&entry.1358430619=NOMBRE_AQUI"),  # ⚠️ enlace del Form
+    ("🔍 Seguimiento 8 ·", "https://docs.google.com/forms/d/e/1FAIpQLSdk2n3q1wHdeVvroXLn_5GrlS1kuQebt12V2HNGe0LNqm18WA/viewform?usp=pp_url&entry.248558677=NOMBRE_AQUI"),   # ⚠️ enlace del Form
+    ("📝 Evaluacion 1 ·", "https://docs.google.com/forms/d/e/1FAIpQLSfVcahiQHm747cOKghm8ByQZdwkIsTNlXP_YFBs1K4mHYe5kg/viewform?usp=pp_url&entry.2052445260=NOMBRE_AQUI"),   # ⚠️ enlace del Form
 ]
 
 # Botón de Perception (sale de la lista ordenada: tiene su propia regla). Mismo formato: (título, enlace).
@@ -291,7 +291,7 @@ def panel_sensores(diagnosticos, estudiante):
     DIAGNOSTICOS_MATH_COLLEGE; el primero siempre está habilitado; cada siguiente, HORAS_ESPERA después
     de la Fecha_Respuesta del anterior), el botón de Perception cuando le toca, y el gráfico de
     barras cuando ya respondió todos los sensores de la lista."""
-    st.subheader("📝 Diagnósticos / Diagnostics")
+    st.subheader("📝 Sensores / Sensors")
     if not DIAGNOSTICOS_MATH_COLLEGE:
         st.info("Por ahora no tienes sensores para responder.")
         return
@@ -333,7 +333,7 @@ def panel_sensores(diagnosticos, estudiante):
             columna.link_button(titulo, url.replace("NOMBRE_AQUI", quote(estudiante)), use_container_width=True)
 
     if terminado:
-        st.subheader("📊 Tu rendimiento en los seguimientos")
+        st.subheader("📊 Rendimiento acumulado en los sensores de seguimientos")
         grafico_competencias(diagnosticos, estudiante)
 
 def mostrar_college(df, df_glosario, solo=None):
@@ -346,7 +346,7 @@ def mostrar_college(df, df_glosario, solo=None):
         df_est = df_est[df_est["Estudiante"] == solo]
 
     # Paleta sobria de College (azul marino + turquesa)
-    st.markdown('<style>.stApp{background-color:#0a192f !important; color:#e6f1ff !important;} h1,h2,h3{color:#64ffda !important; font-family:Helvetica, Arial, sans-serif;} label, .stMarkdown p{color:#e6f1ff !important;} div[role="alert"]{font-family:Helvetica, Arial, sans-serif; color:#e6f1ff !important; background-color:#172a45 !important; border:2px solid #64ffda !important;}</style>', unsafe_allow_html=True)
+    st.markdown('<style>.stApp{background-color:#0A1633 !important; color:#e6f1ff !important;} h1,h2,h3{color:#64ffda !important; font-family:Helvetica, Arial, sans-serif;} label, .stMarkdown p{color:#e6f1ff !important;} div[role="alert"]{font-family:Helvetica, Arial, sans-serif; color:#e6f1ff !important; background-color:#172a45 !important; border:2px solid #64ffda !important;}</style>', unsafe_allow_html=True)
 
     st.title("📈 Reporte: Matemáticas College")
     
@@ -362,9 +362,18 @@ def mostrar_college(df, df_glosario, solo=None):
     fila = regs.iloc[idx]
     valores = [float(fila[c]) for c in categorias]
     promedio = float(np.mean(valores))
-    valores_c, me_c = valores + valores[:1], values_me + values_me[:1]
+    # Sistema de notas del estudiante (según su Ubicacion): define la escala numérica del polígono
+    # Sistema de notas del estudiante (según su Ubicacion): define la escala numérica del polígono
+    sistema = sistema_de_ubicacion(fila.get("Ubicacion"))
+    tramos, maximo = escala_del_sistema(PERFIL_COLLEGE, sistema)
+    inicio = inicio_del_eje(tramos, maximo)
+    # Lo que queda por debajo del inicio del eje se dibuja en el centro (si no, el polígono se voltea)
+    valores_g = [max(valor_en_sistema(v, PERFIL_COLLEGE, sistema), inicio) for v in valores]
+    me_g = [max(valor_en_sistema(v, PERFIL_COLLEGE, sistema), inicio) for v in values_me]
+    valores_c, me_c = valores_g + valores_g[:1], me_g + me_g[:1]
     angulos = np.linspace(0, 2 * np.pi, len(categorias), endpoint=False).tolist()
     angulos += angulos[:1]
+
 
     col1, col2 = st.columns([2, 0.7])
 
@@ -372,17 +381,21 @@ def mostrar_college(df, df_glosario, solo=None):
         fig, ax = plt.subplots(figsize=(6, 6), subplot_kw=dict(polar=True))
         fig.patch.set_alpha(0)
         # Franjas de fondo: salen de los tramos de escalas_presentacion (sin cortes escritos a mano)
-        techo = 5.0
-        for tramo in tramos_con_color(PERFIL_COLLEGE):
-            ax.bar(0, height=techo - tramo["min"], width=2 * np.pi, color=tramo["color"],
-                   alpha=0.85, zorder=0, bottom=tramo["min"])
-            techo = tramo["min"]
+        # Franjas de fondo: los pisos de cada tramo, recortados al inicio del eje
+        techo = maximo
+        for tramo in tramos:
+            base = max(tramo["piso"], inicio)
+            ax.bar(0, height=techo - base, width=2 * np.pi, color=tramo["color"],
+                   alpha=0.85, zorder=0, bottom=base)
+            techo = base
         ax.plot(angulos, me_c, color='#e6a029', linewidth=5, label='Meta Esperada (ME)', linestyle='dashdot')
         ax.plot(angulos, valores_c, color="#0047AB", linewidth=5, label=f'Progreso Actual: {estudiante}')
         ax.fill(angulos, valores_c, color='#0047AB', alpha=0.5, zorder=2)
-        ax.set_ylim(0, 5)
-        ax.set_yticks([1, 2, 3, 4, 5])
-        ax.set_yticklabels(["20%", "40%", "60%", "80%", "100%"], color="black", size=9)
+        ax.set_ylim(inicio, maximo)
+        marcas = [t["piso"] for t in reversed(tramos[:-1])]   # pisos de los tramos aprobatorios
+        ax.set_yticks(marcas)
+        ax.set_yticklabels([f"{m:.1f}" if sistema == "colombia" else f"{m:.0f}%" for m in marcas],
+                           color="black", size=8)
         ax.set_xticks(angulos[:-1])
         ax.set_xticklabels(categorias, fontsize=8, fontweight='bold', color='#e6f1ff')
         ax.grid(True, linestyle='--', alpha=0.6)
