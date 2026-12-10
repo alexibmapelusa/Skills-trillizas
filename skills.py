@@ -42,6 +42,7 @@ DIAGNOSTICOS_MATH_COLLEGE = [
     ("🔍 Seguimiento 7 ·", "https://docs.google.com/forms/d/e/1FAIpQLScsPoOMxItHmmt_eO7bRfM-fzrdlIikznSIHNsOzKgp0XPaEA/viewform?usp=pp_url&entry.1358430619=NOMBRE_AQUI"),  # ⚠️ enlace del Form
     ("🔍 Seguimiento 8 ·", "https://docs.google.com/forms/d/e/1FAIpQLSdk2n3q1wHdeVvroXLn_5GrlS1kuQebt12V2HNGe0LNqm18WA/viewform?usp=pp_url&entry.248558677=NOMBRE_AQUI"),   # ⚠️ enlace del Form
     ("📝 Evaluacion 1 ·", "https://docs.google.com/forms/d/e/1FAIpQLSfVcahiQHm747cOKghm8ByQZdwkIsTNlXP_YFBs1K4mHYe5kg/viewform?usp=pp_url&entry.2052445260=NOMBRE_AQUI"),   # ⚠️ enlace del Form
+    ("📝 Evaluacion 2 ·", "https://docs.google.com/forms/d/e/1FAIpQLSdtFapaqtX7OTJs_edI_WPr4CZzB9x0q-JzzQ4FMy9IyVw3oA/viewform?usp=pp_url&entry.1563507997=NOMBRE_AQUI"),   # ⚠️ enlace del Form
 ]
 
 # Botón de Perception (sale de la lista ordenada: tiene su propia regla). Mismo formato: (título, enlace).
