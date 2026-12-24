@@ -56,9 +56,9 @@ SENSORES_COLLEGE_MATH_12 = [
 # (título del botón, enlace PRELLENADO del Form con NOMBRE_AQUI en el campo del nombre).
 # El título debe llevar "Diagnóstico", "Seguimiento" o "Evaluación": de ahí salen los minutos.
 SENSORES_UNIVERSITY_ALGEBRA_LINEAL = [
-    ("📐 Diagnóstico 1 · ⚠️ TÍTULO", "⚠️ https://docs.google.com/forms/d/e/ID_DEL_FORM/viewform?usp=pp_url&entry.NUMERO=NOMBRE_AQUI"),
-    ("📐 Diagnóstico 2 · ⚠️ TÍTULO", "⚠️ https://docs.google.com/forms/d/e/ID_DEL_FORM/viewform?usp=pp_url&entry.NUMERO=NOMBRE_AQUI"),
-    ("📐 Diagnóstico 3 · ⚠️ TÍTULO", "⚠️ https://docs.google.com/forms/d/e/ID_DEL_FORM/viewform?usp=pp_url&entry.NUMERO=NOMBRE_AQUI"),
+    ("📐 Diagnóstico 1 · Foundations & Prerequisites", "https://docs.google.com/forms/d/e/1FAIpQLSdCq1UVrcRCfjWZHY95lPnseu4LDhkkdRiVb-tRMWAoSlOCGQ/viewform?usp=header=NOMBRE_AQUI"),
+    ("📐 Diagnóstico 2 · Euclidean Vector Space", "https://docs.google.com/forms/d/e/1FAIpQLSfhsgdQgeu9tYYrqmtxxBHNoRtsSEdOazABQ-asOeFTh2jY1Q/viewform?usp=header=NOMBRE_AQUI"),
+    ("📐 Diagnóstico 3 · ⚠️ TÍTULO", "https://docs.google.com/forms/d/e/1FAIpQLSfhsgdQgeu9tYYrqmtxxBHNoRtsSEdOazABQ-asOeFTh2jY1Q/viewform?usp=preview=NOMBRE_AQUI"),
     # ⚠️ Cuando estén listos, agrega aquí en orden: Seguimiento 1 a 5 o 6 (🔍) y Evaluación 1 y 2 (📝).
 ]
 
@@ -73,7 +73,10 @@ ZONA_BOGOTA = timezone(timedelta(hours=-5))
 
 # Perfil de escalas_presentacion.py que usa este reporte.
 PERFIL_COLLEGE = "college"
-PERFIL_UNIVERSITY = "universidad"
+PERFIL_UNIVERSITY = "university"
+# NOTA: "perfil" y "tipo_cliente" hoy dicen casi lo mismo (el tipo de usuario). Se dejan separados a propósito:
+# "perfil" lo usa escalas_presentacion.py; "tipo_cliente" lo usan el Glosario_Competencias y el PDF.
+# Más adelante se pueden unificar si siguen siendo equivalentes.
 # PROGRAMAS: una entrada por asignatura. Agregar una asignatura = agregar una entrada aquí.
 # "tipo_cliente" debe ser IGUAL al que pasas a publicar_resultados (columna Tipo_Cliente del glosario).
 PROGRAMAS = {
@@ -90,7 +93,7 @@ PROGRAMAS = {
     "university_algebra_lineal": {
         "estudiantes": ESTUDIANTES_UNIVERSITY_ALGEBRA_LINEAL,
         "perfil": PERFIL_UNIVERSITY,
-        "tipo_cliente": "Universidad",   # ⚠️ confirma que sea el mismo que pasas a publicar_resultados
+        "tipo_cliente": "University",  
         "libro": SHEET_UNIVERSITY_ALGEBRA_LINEAL,
         "sensores": SENSORES_UNIVERSITY_ALGEBRA_LINEAL,
         "percepcion": PERCEPCION_1,              # ⚠️ ponla en PERCEPCION cuando la lista de sensores esté completa
@@ -134,6 +137,7 @@ def generar_reporte_maestro(nombre_estudiante, tipo_cliente, df_notas, df_glosar
         "Colegio": {"bg": "#1a4d2e", "tit": "#d4af37", "tab": "#228b22", "font": "Arial"},
         "Entrenamiento": {"bg": "#2d1b4e", "tit": "#f1c40f", "tab": "#6c5ce7", "font": "Courier"},
         "Universidad": {"bg": "#0a192f", "tit": "#64ffda", "tab": "#172a45", "font": "Helvetica"},
+        "University": {"bg": "#0a192f", "tit": "#64ffda", "tab": "#172a45", "font": "Helvetica"},
         "College": {"bg": "#0a192f", "tit": "#64ffda", "tab": "#172a45", "font": "Helvetica"},
     }
     estilo = config_estetica.get(tipo_cliente, config_estetica["Colegio"])
@@ -193,6 +197,7 @@ def generar_reporte_maestro(nombre_estudiante, tipo_cliente, df_notas, df_glosar
     magos = {
         "Colegio": "https://raw.githubusercontent.com/alexibmapelusa/Skills-trillizas/main/images/MagusOne.png",
         "Universidad": "https://raw.githubusercontent.com/alexibmapelusa/Skills-trillizas/main/images/Magus_Howl.png",
+        "University": "https://raw.githubusercontent.com/alexibmapelusa/Skills-trillizas/main/images/Magus_Howl.png",
         "College": "https://raw.githubusercontent.com/alexibmapelusa/Skills-trillizas/main/images/Magus_Howl.png",
     }
     url_mago = magos.get(tipo_cliente, magos["Colegio"])
