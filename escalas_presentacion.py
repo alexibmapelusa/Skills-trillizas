@@ -127,7 +127,7 @@ def inicio_del_eje(tramos, maximo):
     anchos = [techo - piso for techo, piso in zip(techos, pisos)][:-1]
     return pisos[-2] - ANCHO_VISIBLE_DEL_ULTIMO * sum(anchos) / len(anchos)
 
-    
+
 def _colores_para_perfil(perfil):
     """Responsabilidad: devolver un color por cada tramo del perfil, centrados en POSICION_CENTRAL,
     del más frío (mejor nota) al más cálido."""
