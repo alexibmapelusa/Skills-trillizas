@@ -36,19 +36,19 @@ ESTUDIANTES_UNIVERSITY_ALGEBRA_LINEAL = dict(st.secrets.get("estudiantes_algebra
 # (título del botón, enlace PRELLENADO del Form con NOMBRE_AQUI en el campo del nombre)  
 SENSORES_COLLEGE_MATH_12 = [
     
-    ("📐 Diagnóstico 1 · Functions & Graphs", "https://docs.google.com/forms/d/e/1FAIpQLSdHkqBz2gI8IbcdqKL2h9eDHOmbgotVtCjsT8Hv3scRwvpRhw/viewform?usp=pp_url&entry.359099417=NOMBRE_AQUI"),   # ⚠️ enlace del Form
-    ("📐 Diagnóstico 2 · Non Linear Functions & Graphs", "https://docs.google.com/forms/d/e/1FAIpQLSdGVx0FiCD40TIsOHnqj9Tj10RdzH6E8rGP5hDvSab_PpNWBA/viewform?usp=pp_url&entry.956039767=NOMBRE_AQUI"),   # ⚠️ enlace del Form
-    ("📐 Diagnóstico 3 · Function Foundations & Logarithms", "https://docs.google.com/forms/d/e/1FAIpQLScWHtRpZtXAwPz4FyOJe4aUJGaKIIrTFrP0CJlUR7ElhMFDUg/viewform?usp=pp_url&entry.702670253=NOMBRE_AQUI"),   # ⚠️ enlace del Form
-    ("🔍 Seguimiento 1 · Symmetry, Absolute Value & Graph Reading", "https://docs.google.com/forms/d/e/1FAIpQLSeiIJe45L7GoaIKkV5YVwy-H4_rdkeLHTz4Hpju5YMdl5qArA/viewform?usp=pp_url&entry.960804988=NOMBRE_AQUI"),   # ⚠️ enlace del Form
-    ("🔍 Seguimiento 2 · Symmetry, Absolute Value & Graphs", "https://docs.google.com/forms/d/e/1FAIpQLSe0Q4Ayc9DuTJEigp5uBJLyiKbmRPiORPt4c4p1jeOXlN_5-g/viewform?usp=pp_url&entry.56569486=NOMBRE_AQUI"),   # ⚠️ enlace del Form
-    ("🔍 Seguimiento 3 · Symmetry, Absolute Value, Graphs & Exponentials", "https://docs.google.com/forms/d/e/1FAIpQLScve5HtBUISoNrnatiyLXUhZKodXjyOp7uUtj2w27tnGJ9MIw/viewform?usp=pp_url&entry.439542111=NOMBRE_AQUI"),   # ⚠️ enlace del Form
-    ("🔍 Seguimiento 4 · Quadratics, Cubics, Substitution & Transformations", "https://docs.google.com/forms/d/e/1FAIpQLSd8lXtdv61kGj_B8XNyLLigcyEe1YBCZ3dwAYgWvZUSmus0KQ/viewform?usp=pp_url&entry.396225349=NOMBRE_AQUI"),   # ⚠️ enlace del Form
-    ("🔍 Seguimiento 5 · Symmetry, Absolute Value, Graphs & Exponentials", "https://docs.google.com/forms/d/e/1FAIpQLSdJIrLrYy045qTWXkvX8XOQ-TKAaOCu71HdY04qKgvWXNJwsg/viewform?usp=pp_url&entry.439542111=NOMBRE_AQUI"),   # ⚠️ enlace del Form
-    ("🔍 Seguimiento 6 · Quadratics, Cubics, Substitution & Transformations", "https://docs.google.com/forms/d/e/1FAIpQLScy0xs5yQo385rKK16H69YYJm_d-LXRFlv_7ZnXR9jYf67_tw/viewform?usp=pp_url&entry.1411199273=NOMBRE_AQUI"),  # ⚠️ enlace del Form
-    ("🔍 Seguimiento 7 · Functions, Logarithms & Algebra", "https://docs.google.com/forms/d/e/1FAIpQLScsPoOMxItHmmt_eO7bRfM-fzrdlIikznSIHNsOzKgp0XPaEA/viewform?usp=pp_url&entry.1358430619=NOMBRE_AQUI"),  # ⚠️ enlace del Form
-    ("🔍 Seguimiento 8 · Functions, Logarithms & Algebra", "https://docs.google.com/forms/d/e/1FAIpQLSdk2n3q1wHdeVvroXLn_5GrlS1kuQebt12V2HNGe0LNqm18WA/viewform?usp=pp_url&entry.248558677=NOMBRE_AQUI"),   # ⚠️ enlace del Form
-    ("📝 Evaluacion 1 · Functions, Graphs, Logarithms & Algebra", "https://docs.google.com/forms/d/e/1FAIpQLSfVcahiQHm747cOKghm8ByQZdwkIsTNlXP_YFBs1K4mHYe5kg/viewform?usp=pp_url&entry.2052445260=NOMBRE_AQUI"),   # ⚠️ enlace del Form
-    ("📝 Evaluacion 2 · Functions, Graphs, Logarithms & Algebra", "https://docs.google.com/forms/d/e/1FAIpQLSdtFapaqtX7OTJs_edI_WPr4CZzB9x0q-JzzQ4FMy9IyVw3oA/viewform?usp=pp_url&entry.1563507997=NOMBRE_AQUI"),   # ⚠️ enlace del Form
+    ("📐 Sensor Diagnóstico 1 · Functions & Graphs", "https://docs.google.com/forms/d/e/1FAIpQLSdHkqBz2gI8IbcdqKL2h9eDHOmbgotVtCjsT8Hv3scRwvpRhw/viewform?usp=pp_url&entry.359099417=NOMBRE_AQUI"),   # ⚠️ enlace del Form
+    ("📐 Sensor Diagnóstico 2 · Non Linear Functions & Graphs", "https://docs.google.com/forms/d/e/1FAIpQLSdGVx0FiCD40TIsOHnqj9Tj10RdzH6E8rGP5hDvSab_PpNWBA/viewform?usp=pp_url&entry.956039767=NOMBRE_AQUI"),   # ⚠️ enlace del Form
+    ("📐 Sensor Diagnóstico 3 · Function Foundations & Logarithms", "https://docs.google.com/forms/d/e/1FAIpQLScWHtRpZtXAwPz4FyOJe4aUJGaKIIrTFrP0CJlUR7ElhMFDUg/viewform?usp=pp_url&entry.702670253=NOMBRE_AQUI"),   # ⚠️ enlace del Form
+    ("🔍 Sensor Seguimiento 1 · Symmetry, Absolute Value & Graph Reading", "https://docs.google.com/forms/d/e/1FAIpQLSeiIJe45L7GoaIKkV5YVwy-H4_rdkeLHTz4Hpju5YMdl5qArA/viewform?usp=pp_url&entry.960804988=NOMBRE_AQUI"),   # ⚠️ enlace del Form
+    ("🔍 Sensor Seguimiento 2 · Symmetry, Absolute Value & Graphs", "https://docs.google.com/forms/d/e/1FAIpQLSe0Q4Ayc9DuTJEigp5uBJLyiKbmRPiORPt4c4p1jeOXlN_5-g/viewform?usp=pp_url&entry.56569486=NOMBRE_AQUI"),   # ⚠️ enlace del Form
+    ("🔍 Sensor Seguimiento 3 · Symmetry, Absolute Value, Graphs & Exponentials", "https://docs.google.com/forms/d/e/1FAIpQLScve5HtBUISoNrnatiyLXUhZKodXjyOp7uUtj2w27tnGJ9MIw/viewform?usp=pp_url&entry.439542111=NOMBRE_AQUI"),   # ⚠️ enlace del Form
+    ("🔍 Sensor Seguimiento 4 · Quadratics, Cubics, Substitution & Transformations", "https://docs.google.com/forms/d/e/1FAIpQLSd8lXtdv61kGj_B8XNyLLigcyEe1YBCZ3dwAYgWvZUSmus0KQ/viewform?usp=pp_url&entry.396225349=NOMBRE_AQUI"),   # ⚠️ enlace del Form
+    ("🔍 Sensor Seguimiento 5 · Symmetry, Absolute Value, Graphs & Exponentials", "https://docs.google.com/forms/d/e/1FAIpQLSdJIrLrYy045qTWXkvX8XOQ-TKAaOCu71HdY04qKgvWXNJwsg/viewform?usp=pp_url&entry.439542111=NOMBRE_AQUI"),   # ⚠️ enlace del Form
+    ("🔍 Sensor Seguimiento 6 · Quadratics, Cubics, Substitution & Transformations", "https://docs.google.com/forms/d/e/1FAIpQLScy0xs5yQo385rKK16H69YYJm_d-LXRFlv_7ZnXR9jYf67_tw/viewform?usp=pp_url&entry.1411199273=NOMBRE_AQUI"),  # ⚠️ enlace del Form
+    ("🔍 Sensor Seguimiento 7 · Functions, Logarithms & Algebra", "https://docs.google.com/forms/d/e/1FAIpQLScsPoOMxItHmmt_eO7bRfM-fzrdlIikznSIHNsOzKgp0XPaEA/viewform?usp=pp_url&entry.1358430619=NOMBRE_AQUI"),  # ⚠️ enlace del Form
+    ("🔍 Sensor Seguimiento 8 · Functions, Logarithms & Algebra", "https://docs.google.com/forms/d/e/1FAIpQLSdk2n3q1wHdeVvroXLn_5GrlS1kuQebt12V2HNGe0LNqm18WA/viewform?usp=pp_url&entry.248558677=NOMBRE_AQUI"),   # ⚠️ enlace del Form
+    ("📝 Sensor Evaluacion 1 · Functions, Graphs, Logarithms & Algebra", "https://docs.google.com/forms/d/e/1FAIpQLSfVcahiQHm747cOKghm8ByQZdwkIsTNlXP_YFBs1K4mHYe5kg/viewform?usp=pp_url&entry.2052445260=NOMBRE_AQUI"),   # ⚠️ enlace del Form
+    ("📝 Sensor Evaluacion 2 · Functions, Graphs, Logarithms & Algebra", "https://docs.google.com/forms/d/e/1FAIpQLSdtFapaqtX7OTJs_edI_WPr4CZzB9x0q-JzzQ4FMy9IyVw3oA/viewform?usp=pp_url&entry.1563507997=NOMBRE_AQUI"),   # ⚠️ enlace del Form
 ]
 
 
@@ -56,9 +56,9 @@ SENSORES_COLLEGE_MATH_12 = [
 # (título del botón, enlace PRELLENADO del Form con NOMBRE_AQUI en el campo del nombre).
 # El título debe llevar "Diagnóstico", "Seguimiento" o "Evaluación": de ahí salen los minutos.
 SENSORES_UNIVERSITY_ALGEBRA_LINEAL = [
-    ("📐 Diagnóstico 1 · Foundations & Prerequisites", "https://docs.google.com/forms/d/e/1FAIpQLSdCq1UVrcRCfjWZHY95lPnseu4LDhkkdRiVb-tRMWAoSlOCGQ/viewform?usp=header=NOMBRE_AQUI"),
-    ("📐 Diagnóstico 2 · Euclidean Vector Space", "https://docs.google.com/forms/d/e/1FAIpQLSfhsgdQgeu9tYYrqmtxxBHNoRtsSEdOazABQ-asOeFTh2jY1Q/viewform?usp=header=NOMBRE_AQUI"),
-    ("📐 Diagnóstico 3 · ⚠️ TÍTULO", "https://docs.google.com/forms/d/e/1FAIpQLSfhsgdQgeu9tYYrqmtxxBHNoRtsSEdOazABQ-asOeFTh2jY1Q/viewform?usp=preview=NOMBRE_AQUI"),
+    ("📐 Sensor Diagnóstico 1 · Foundations & Prerequisites", "https://docs.google.com/forms/d/e/1FAIpQLSdCq1UVrcRCfjWZHY95lPnseu4LDhkkdRiVb-tRMWAoSlOCGQ/viewform?usp=header=NOMBRE_AQUI"),
+    ("📐 Sensor Diagnóstico 2 · Euclidean Vector Space", "https://docs.google.com/forms/d/e/1FAIpQLSfhsgdQgeu9tYYrqmtxxBHNoRtsSEdOazABQ-asOeFTh2jY1Q/viewform?usp=header=NOMBRE_AQUI"),
+    ("📐 Sensor Diagnóstico 3 · ⚠️ TÍTULO", "https://docs.google.com/forms/d/e/1FAIpQLSfhsgdQgeu9tYYrqmtxxBHNoRtsSEdOazABQ-asOeFTh2jY1Q/viewform?usp=preview=NOMBRE_AQUI"),
     # ⚠️ Cuando estén listos, agrega aquí en orden: Seguimiento 1 a 5 o 6 (🔍) y Evaluación 1 y 2 (📝).
 ]
 
