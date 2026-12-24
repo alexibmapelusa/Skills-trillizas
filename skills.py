@@ -96,7 +96,7 @@ PROGRAMAS = {
         "tipo_cliente": "University",  
         "libro": SHEET_UNIVERSITY_ALGEBRA_LINEAL,
         "sensores": SENSORES_UNIVERSITY_ALGEBRA_LINEAL,
-        "percepcion": PERCEPCION_1,              # ⚠️ ponla en PERCEPCION cuando la lista de sensores esté completa
+        "percepcion": None,              # ⚠️ ponla en PERCEPCION cuando la lista de sensores esté completa
         "horas_espera": HORAS_ESPERA,
         "titulo": "Álgebra Lineal",
     },
