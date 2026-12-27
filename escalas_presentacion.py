@@ -5,7 +5,7 @@
 # presentación: no calcula estados ni historial (eso es de
 # escalas_evaluacion.py). No importa nada del proyecto.
 # FUNCIÓN:
-#   - ESCALAS_EQUIVALENCIA: tramos de cada perfil ("college", "universidad"):
+#   - ESCALAS_EQUIVALENCIA: tramos de cada perfil ("college", "university"):
 #     nota mínima y máxima, calificación y porcentaje en Inglaterra y EE. UU.
 #   - PALETA_SEMAFORO: 10 colores, de más fríos (mejor nota) a más cálidos
 #     (peor nota). POSICIONES_POR_TRAMOS dice cuáles usa cada cantidad de tramos.
@@ -166,7 +166,7 @@ def crear_semaforo(perfil):
 def convertir_nota(nota_colombia: float, nivel: str = "college") -> dict:
     nivel = nivel.lower()
     if nivel not in ESCALAS_EQUIVALENCIA:
-        raise ValueError("El nivel debe ser 'college' o 'universidad'")
+        raise ValueError("El nivel debe ser 'college' o 'university")
     if not (0.0 <= nota_colombia <= 5.0):
         raise ValueError("La nota debe estar entre 0.0 y 5.0")
 
@@ -238,11 +238,11 @@ def valor_en_sistema(nota, perfil, sistema):
 
 # Prueba rápida con 3.5:
 #print("COLLEGE:", convertir_nota(3.5, nivel="college"))
-#print("UNIVERSIDAD:", convertir_nota(3.5, nivel="universidad"))
+#print("UNIVERSIDAD:", convertir_nota(3.5, nivel="university"))
 #print("NOTA:", ESCALAS_EQUIVALENCIA["college"][0]["min"])
 #print("NOTA:", ESCALAS_EQUIVALENCIA["college"][2]["min"])
-#print("NOTA:", ESCALAS_EQUIVALENCIA["universidad"][0]["min"])
-#print("NOTA:", ESCALAS_EQUIVALENCIA["universidad"][2]["min"])
+#print("NOTA:", ESCALAS_EQUIVALENCIA["university"][0]["min"])
+#print("NOTA:", ESCALAS_EQUIVALENCIA["university"][2]["min"])
 
 
 
