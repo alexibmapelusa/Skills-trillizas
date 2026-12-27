@@ -62,7 +62,7 @@ ESCALAS_EQUIVALENCIA = {
             "usa_nota": "F",            "usa_pct": (0, 69)
         },
     ],
-    "universidad": [
+    "university": [
         {
             "min": 4.5, "max": 5.00,
             "uk_nota": "1st (First-Class)",        "uk_pct": (70, 100),
@@ -250,7 +250,7 @@ def valor_en_sistema(nota, perfil, sistema):
 
 semaforo_college = crear_semaforo("college")
 print(semaforo_college)  # usa intervalo >= 4.3 -> #5ce1e6
-semaforo_uni = crear_semaforo("universidad")
+semaforo_uni = crear_semaforo("university")
 print(semaforo_uni)      # usa intervalo >= 4.0 -> #6ee798
 tramos = tramos_con_color("college")
 for tramo in tramos:
