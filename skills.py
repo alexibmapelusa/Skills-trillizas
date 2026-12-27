@@ -374,7 +374,7 @@ def panel_sensores(diagnosticos, estudiante, programa):
         if k > 0 and espera_hasta is None:
             st.warning("No se pudo leer la fecha de tu sensor anterior. Avisa a tu mentor.")
         elif espera_hasta is not None and ahora < espera_hasta:
-            st.info(f"Tu siguiente sensor se habilitará el {espera_hasta:%d/%m/%Y a las %H:%M} (hora de Bogotá).")
+            st.info(f"Tu siguiente sensor se habilitará el {espera_hasta:%d/%m/%Y}.")
         else:
             botones.append(sensores[k])
 
@@ -394,7 +394,7 @@ def panel_sensores(diagnosticos, estudiante, programa):
 def mostrar_college(df, df_glosario, programa, solo=None):
     """Responsabilidad: mostrar el reporte de un estudiante (polígono, semáforo de competencias, avatar, PDF y
     glosario) según el programa recibido (perfil de escalas, tipo de cliente y título)."""
-    perfil = programa["perfil"]               # perfil de escalas_presentacion.py ("college" o "universidad")
+    perfil = programa["perfil"]               # perfil de escalas_presentacion.py ("college" o "university")
     tipo_cliente = programa["tipo_cliente"]   # valor de la columna Tipo_Cliente del glosario
     meta = COLUMNAS_META
     categorias = [c for c in df.columns if c not in meta]
