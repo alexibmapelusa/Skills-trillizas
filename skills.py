@@ -57,7 +57,7 @@ SENSORES_COLLEGE_MATH_12 = [
 # El título debe llevar "Diagnóstico", "Seguimiento" o "Evaluación": de ahí salen los minutos.
 SENSORES_UNIVERSITY_ALGEBRA_LINEAL = [
     ("📐 Sensor Diagnóstico 1 · Foundations & Prerequisites", "https://docs.google.com/forms/d/e/1FAIpQLSdCq1UVrcRCfjWZHY95lPnseu4LDhkkdRiVb-tRMWAoSlOCGQ/viewform?usp=header=NOMBRE_AQUI"),
-    ("📐 Sensor Diagnóstico 2 · Euclidean Vector Space", "https://docs.google.com/forms/d/e/1FAIpQLSfhsgdQgeu9tYYrqmtxxBHNoRtsSEdOazABQ-asOeFTh2jY1Q/viewform?usp=header=NOMBRE_AQUI"),
+    ("📐 Sensor Diagnóstico 2 · Euclidean Vector Space", "https://docs.google.com/forms/d/e/1FAIpQLSfhsgdQgeu9tYYrqmtxxBHNoRtsSEdOazABQ-asOeFTh2jY1Q/viewform?usp=pp_url&entry.1992191281=NOMBRE_AQUI"),
     ("🔍 Sensor Seguimiento 1 · Linear Maps & Exact Calculation", "https://docs.google.com/forms/d/e/1FAIpQLSfFO9bkq2AfSVVC6bmEj_YHIE9fCDpap_Mh19QeY_QyZTrNhw/viewform?usp=pp_url&entry.2069970590=NOMBRE_AQUI"),   # ⚠️ enlace del Form
     #("📐 Sensor Diagnóstico 3 · ⚠️ TÍTULO", "https://docs.google.com/forms/d/e/1FAIpQLSfhsgdQgeu9tYYrqmtxxBHNoRtsSEdOazABQ-asOeFTh2jY1Q/viewform?usp=preview=NOMBRE_AQUI"),
     # ⚠️ Cuando estén listos, agrega aquí en orden: Seguimiento 1 a 5 o 6 (🔍) y Evaluación 1 y 2 (📝).
