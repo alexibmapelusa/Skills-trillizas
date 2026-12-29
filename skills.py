@@ -51,7 +51,7 @@ SENSORES_COLLEGE_MATH_12 = [
     ("📝 Sensor Evaluacion 2 · Functions, Graphs, Logarithms & Algebra", "https://docs.google.com/forms/d/e/1FAIpQLSdtFapaqtX7OTJs_edI_WPr4CZzB9x0q-JzzQ4FMy9IyVw3oA/viewform?usp=pp_url&entry.1563507997=NOMBRE_AQUI"),   # ⚠️ enlace del Form
 ]
 
-#
+
 # Sensores de Álgebra Lineal, en el orden de la secuencia: diagnósticos, seguimientos, evaluaciones.
 # (título del botón, enlace PRELLENADO del Form con NOMBRE_AQUI en el campo del nombre).
 # El título debe llevar "Diagnóstico", "Seguimiento" o "Evaluación": de ahí salen los minutos.
