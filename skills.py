@@ -32,7 +32,7 @@ ESTUDIANTES_COLLEGE = dict(st.secrets["estudiantes_college"])
 # igual que la columna Estudiante del archivo de resultados de Álgebra Lineal}.
 ESTUDIANTES_UNIVERSITY_ALGEBRA_LINEAL = dict(st.secrets.get("estudiantes_algebra_lineal", {}))
 
-
+#
 # (título del botón, enlace PRELLENADO del Form con NOMBRE_AQUI en el campo del nombre)  
 SENSORES_COLLEGE_MATH_12 = [
     
@@ -51,15 +51,17 @@ SENSORES_COLLEGE_MATH_12 = [
     ("📝 Sensor Evaluacion 2 · Functions, Graphs, Logarithms & Algebra", "https://docs.google.com/forms/d/e/1FAIpQLSdtFapaqtX7OTJs_edI_WPr4CZzB9x0q-JzzQ4FMy9IyVw3oA/viewform?usp=pp_url&entry.1563507997=NOMBRE_AQUI"),   # ⚠️ enlace del Form
 ]
 
-# https://docs.google.com/forms/d/e/1FAIpQLSdCq1UVrcRCfjWZHY95lPnseu4LDhkkdRiVb-tRMWAoSlOCGQ/viewform?usp=pp_url&entry.990410487=NOMBRE_AQUI
+# 
 # Sensores de Álgebra Lineal, en el orden de la secuencia: diagnósticos, seguimientos, evaluaciones.
 # (título del botón, enlace PRELLENADO del Form con NOMBRE_AQUI en el campo del nombre).
 # El título debe llevar "Diagnóstico", "Seguimiento" o "Evaluación": de ahí salen los minutos.
 SENSORES_UNIVERSITY_ALGEBRA_LINEAL = [
     ("📐 Sensor Diagnóstico 1 · Foundations & Prerequisites", "https://docs.google.com/forms/d/e/1FAIpQLSdCq1UVrcRCfjWZHY95lPnseu4LDhkkdRiVb-tRMWAoSlOCGQ/viewform?usp=pp_url&entry.990410487=NOMBRE_AQUI"),
     ("📐 Sensor Diagnóstico 2 · Euclidean Vector Space", "https://docs.google.com/forms/d/e/1FAIpQLSfhsgdQgeu9tYYrqmtxxBHNoRtsSEdOazABQ-asOeFTh2jY1Q/viewform?usp=pp_url&entry.1992191281=NOMBRE_AQUI"),
+    ("📐 Sensor Diagnóstico 3 · Orthogonal Maps", "https://docs.google.com/forms/d/e/1FAIpQLSdJOl6cQUFdMj31jk4chM8dpERkVX3Q80B73Y1zqCrG9kC1bw/viewform?usp=pp_url&entry.826106659=NOMBRE_AQUI"),   
     ("🔍 Sensor Seguimiento 1 · Linear Maps & Exact Calculation", "https://docs.google.com/forms/d/e/1FAIpQLSfFO9bkq2AfSVVC6bmEj_YHIE9fCDpap_Mh19QeY_QyZTrNhw/viewform?usp=pp_url&entry.2069970590=NOMBRE_AQUI"),   # ⚠️ enlace del Form
-    #("📐 Sensor Diagnóstico 3 · ⚠️ TÍTULO", "https://docs.google.com/forms/d/e/1FAIpQLSfhsgdQgeu9tYYrqmtxxBHNoRtsSEdOazABQ-asOeFTh2jY1Q/viewform?usp=preview=NOMBRE_AQUI"),
+    ("🔍 Sensor Seguimiento 2 · Least Squares & Orthogonal Diagonalization", "https://docs.google.com/forms/d/e/1FAIpQLSd9bpZDKyxuG9AY9qaH0O0Gri7x6dEdr_AJ0V3ZR0vJJvC-Fw/viewform?usp=pp_url&entry.1315473670=NOMBRE_AQUI"),   # ⚠️ enlace del Form
+    
     # ⚠️ Cuando estén listos, agrega aquí en orden: Seguimiento 1 a 5 o 6 (🔍) y Evaluación 1 y 2 (📝).
 ]
 
@@ -68,7 +70,7 @@ PERCEPCION_1 = ("🧠 Percepcion 1·", "https://docs.google.com/forms/d/e/1FAIpQ
 
 # Horas de espera entre un sensor y el siguiente (desde la Fecha_Respuesta del sensor anterior).
 HORAS_ESPERA_MATH = 24
-HORAS_ESPERA_LIN = 1
+HORAS_ESPERA_LIN = 10
 # Colombia no tiene horario de verano: UTC-5 fijo (hora de Bogotá aunque Streamlit Cloud tenga otra).
 ZONA_BOGOTA = timezone(timedelta(hours=-5))
 
